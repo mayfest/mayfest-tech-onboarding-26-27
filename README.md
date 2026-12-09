@@ -1,6 +1,6 @@
-# Mayfest Tech onboarding
+# Mayfest Tech onboarding · 26–27
 
-Build a pocket festival guide and its companion website. A visitor should be able to find a set on either platform and save it on their phone. The three artists in this repo are fictional. No Mayfest account, API key or production database is needed to start.
+This repository hosts the onboarding instructions. Students make a private copy of the [Mayfest starter](https://github.com/mayfest/mayfest-tech-starter-26-27) and follow these lessons to build a pocket festival guide and its companion website. A visitor should be able to find a set on either platform and save it on their phone. The three artists in this repo are fictional. No Mayfest account, API key or production database is needed to start.
 
 ## First run
 
@@ -9,7 +9,7 @@ Use Node 20 and npm. Open this repository in VS Code. The two apps have separate
 | From this folder | Run | First check |
 | --- | --- | --- |
 | `mobile/` | `npm ci`, then `npm start` | Open a development client or simulator compatible with Expo SDK 52. Tap Lake Effect and use Back. If you need a native build, run `npm run ios` with Xcode or `npm run android` with Android Studio and an emulator. |
-| `web/` | `npm ci`, then `npm run dev` | Visit http://localhost:3000 and follow the same artist. Open /api/schedule to inspect the JSON. |
+| `web/` | `npm ci`, then `npm run dev` | Visit http://localhost:3000 for the instructions or /demo for the example schedule. Open /api/schedule to inspect the JSON. |
 | Repository root | `node --test tests/*.cjs` | Check that every set has a valid time, a unique ID and identical records on both platforms. |
 
 Use the historical mobile versions for this course. A current Expo Go installation may require a newer SDK. Keep any framework upgrade in its own pull request.
