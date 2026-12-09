@@ -60,6 +60,7 @@ export default function Page({
           >
             Project Instructions
           </Link>
+          <Link href="/autograder">Autograder</Link>
           <Link href="/demo">Project demo ↗</Link>
         </nav>
         <Controls />
@@ -89,6 +90,9 @@ export default function Page({
           ))}
         </aside>
         <main id="lesson" tabIndex={-1}>
+          <Link className="mobile-grader" href="/autograder">
+            Open autograder →
+          </Link>
           <div className="crumb">
             {group(p.group)}　›　{p.label}
           </div>

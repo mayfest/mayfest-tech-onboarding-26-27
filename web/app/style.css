@@ -285,3 +285,5 @@ body > a {
   margin: 1rem 0;
   border: 2px dashed var(--muted);
 }
+
+.mobile-grader {display:none} @media(max-width:680px){.mobile-grader{display:inline-block;margin-bottom:.7rem}}
