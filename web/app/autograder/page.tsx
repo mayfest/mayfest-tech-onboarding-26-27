@@ -104,8 +104,7 @@ export default function Autograder() {
       <h2>What needs a teammate?</h2>
       <p>
         Use screenshots and a walkthrough for Figma fidelity, accessibility,
-        iPhone behavior and code review. This is a practice score from
-        student-supplied files, not a verified course grade.
+        iPhone behavior and code review. Record those observations separately from the automated assignment scores.
       </p>
     </main>
   );

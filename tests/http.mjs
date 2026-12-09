@@ -34,3 +34,17 @@ test("known and missing set URLs have distinct outcomes", async () => {
   assert.equal((await get("/event/lake")).status, 200);
   assert.equal((await get("/event/unknown")).status, 404);
 });
+
+test('grading endpoint computes a mutation score without trusting client points', async () => {
+  const res = await fetch(new URL('/api/grade', base), {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({kind:'tests',score:6,cases:[{shows:[{id:'a',stage:'Lake'},{id:'b',stage:'Tent'}],query:'Lake',expectedIds:['a']}]})
+  });
+  assert.equal(res.status,200);
+  assert.equal((await res.json()).rows.reduce((n,r)=>n+r.earned,0),1);
+});
+test('HTTP grading of the actual unchanged demo earns zero implementation points', async () => {
+  const {gradeApp}=await import('../web/lib/submission-grader.cjs');
+  const rows=await gradeApp(base);
+  assert.equal(rows.reduce((n,r)=>n+r.earned,0),0);
+});
