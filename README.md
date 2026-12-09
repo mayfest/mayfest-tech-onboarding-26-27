@@ -28,3 +28,11 @@ Start with [the guided labs](lessons/field-guide.md). The starter implements a s
 | [Mayfest learning app](https://github.com/mayfest/mayfest-learning-app) | Next.js App Router, TypeScript, Tailwind, Drizzle/Postgres, Supabase and NextAuth with Spotify | Web starter and lab 5 |
 
 NativeWind is configured in the mobile starter. The web starter uses ordinary CSS so that the Tailwind migration is a discrete exercise. Firebase, maps, notifications and production deployment are follow-on exercises. Nothing here links to the festival’s live services.
+
+## Design and testing walkthrough
+
+Open /instructions/getting-started/design-and-testing for the worked example. The website begins with course instructions; /demo opens the interactive schedule. From the repository root, run `node --test tests/*.cjs` for the fixture and behavior tests. With Next.js running, run `MAYFEST_BASE_URL=http://localhost:3000 node --test tests/http.mjs` to check the routes. Change the port when your dev server uses another one.
+
+## Mobile app workshop
+
+Start at /instructions/mobile-workshop/xcode for the iPhone simulator lab. Continue to /instructions/mobile-workshop/css for the interactive box model. The final three lessons walk through tab navigation, a venue map and announcements using the Dillo Day 2026 code as a reference. The starter remains small so students implement those features themselves.

@@ -1,0 +1,384 @@
+[
+  {
+    "group": "getting-started",
+    "id": "introduction",
+    "label": "Introduction",
+    "title": "Build your first Mayfest project",
+    "desc": "Learn the team\u2019s mobile and web tools by building two versions of a festival guide.",
+    "sections": [
+      [
+        "The project",
+        "A festivalgoer wants to find the next set, open its details and save it for later. Start with the supplied fictional schedule so you can develop without a production account."
+      ],
+      [
+        "How to use this guide",
+        "Read the setup lessons in order. Then work through the project instructions on a feature branch. Finish each task by checking the behavior on your own screen and showing it to a teammate."
+      ]
+    ]
+  },
+  {
+    "group": "getting-started",
+    "id": "technologies",
+    "label": "Tech Stack",
+    "title": "The Mayfest technology stack",
+    "desc": "Follow one festival set from a data record to a phone screen and a web page.",
+    "sections": [
+      [
+        "React Native and Expo",
+        "Dillo Day 2026 uses Expo SDK 52 and React Native 0.76. A screen under mobile/app becomes a route through Expo Router. NativeWind lets you apply utility classes to native components."
+      ],
+      [
+        "Storage and identity",
+        "AsyncStorage keeps small values between launches on a device. Firestore stores data shared across devices. Firebase Auth identifies the signed-in user so rules can limit access to personal favorites."
+      ],
+      [
+        "Next.js and the web",
+        "The companion website uses Next.js App Router. A page.tsx renders a URL and a route.ts returns data. The earlier Mayfest learning app also uses Tailwind, Drizzle, Postgres and NextAuth."
+      ],
+      [
+        "Delivery",
+        "Use GitHub pull requests for code review. GitHub Actions runs checks, EAS builds mobile binaries, and Vercel serves website previews."
+      ]
+    ]
+  },
+  {
+    "group": "getting-started",
+    "id": "prereqs",
+    "label": "Prerequisites",
+    "title": "Set up your accounts for Mayfest development",
+    "desc": "Get ready to contribute to the mobile app and the website. You can complete the first lessons with local tools and fictional data.",
+    "sections": [
+      [
+        "GitHub account setup",
+        "GitHub is where the Mayfest team reviews changes and keeps project history.",
+        "Sign in to GitHub or create an account at https://github.com/signup.",
+        "Verify your email and enable two-factor authentication in your account settings. Save your recovery codes privately.",
+        "Share your GitHub username with your tech lead if you need access to a team repository."
+      ],
+      [
+        "Expo and mobile builds",
+        "You can run the mobile exercises locally. When you reach the internal-build exercise, use a personal training project on Expo.",
+        "Create an Expo account at https://expo.dev/signup if you plan to use hosted builds.",
+        "Keep the training project separate from the published Dillo Day app."
+      ],
+      [
+        "Firebase and web services",
+        "The starter reads a local schedule. For the backend lesson, use the Firebase emulators. A hosted Supabase project and Vercel account are optional for the database and preview exercises."
+      ],
+      [
+        "Ready to continue?",
+        "Open Development Environment next. Your first checkpoint is to see the same three fictional artists on the phone and the website.",
+        "After setup, open Design and testing in the sidebar for a worked example before starting the mobile exercises."
+      ]
+    ]
+  },
+  {
+    "group": "getting-started",
+    "id": "development-environment",
+    "label": "Development Environment",
+    "title": "Run the project on your machine",
+    "desc": "Use separate terminals for the mobile and web apps.",
+    "sections": [
+      [
+        "Get your starter app",
+        "Sign in to GitHub with the account invited by Mayfest and open https://github.com/mayfest/mayfest-tech-starter-26-27.",
+        "Choose Use this template, then Create a new repository. Set visibility to Private. Clone your copy in VS Code and run `node --test tests/*.cjs` from the project root.",
+        "Build in your student repository. Keep this instructions site open alongside it."
+      ],
+      [
+        "Check your tools",
+        "Install Git, VS Code, Node 20 and npm. In a terminal run `node --version` and `npm --version`. Open the onboarding repository folder in VS Code."
+      ],
+      [
+        "Start the website",
+        "From the repository root run `cd web`, then `npm ci` and `npm run dev`. Open the URL printed by Next.js. Visit /demo for the festival schedule."
+      ],
+      [
+        "Start the mobile app",
+        "In a second terminal run `cd mobile`, then `npm ci` and `npm start`. Use a client compatible with SDK 52. For a native build use `npm run ios` with Xcode or `npm run android` with Android Studio."
+      ],
+      [
+        "Check the starter",
+        "Tap Lake Effect on mobile and open the same set in the web demo. From the repository root run `node --test tests/*.cjs`. Both checks should pass before you edit a fixture."
+      ]
+    ]
+  },
+  {
+    "group": "getting-started",
+    "id": "design-and-testing",
+    "label": "Design and testing",
+    "title": "Design and test a stage filter",
+    "desc": "Follow one decision from a festivalgoer\u2019s question through a sketch, a failing test and a working feature.",
+    "sections": [
+      [
+        "Start with the visitor",
+        "Imagine you are standing at North Tent and want to know who plays there next. Write one acceptance example before opening the editor.",
+        "Given the original three sets, when I choose North Tent, I see only Paper Moons. When I choose All stages again, all three return in their original order.",
+        "Sketch the all-stages, one-stage and empty states. For each, name the next action a visitor can take. In the empty state include a way back to the full schedule."
+      ],
+      [
+        "Choose the smallest useful boundaries",
+        "Filtering is one rule used by two interfaces. Put it in a function that receives the records and the chosen stage. The function should know nothing about React, URLs or JSON responses.",
+        "Read `web/lib/schedule.cjs`. The page turns records into links; the API turns the same records into JSON. Change the matching rule in one place and both should agree.",
+        "Compare two interaction designs. A native select gives keyboard users standard controls and fits a long stage list. Always-visible stage buttons are faster to scan when there are only two. Explain which you would choose for the mobile screen."
+      ],
+      [
+        "Watch a test catch a mistake",
+        "Open tests/stage-filter.test.cjs. On a throwaway branch, temporarily return every record for every query. Run `node --test tests/stage-filter.test.cjs`. Read the expected IDs and the actual IDs in the North Tent failure. Restore the implementation and rerun.",
+        "Add a new example for a stage containing two artists with the same display name and different IDs. Predict the result before running it. The stage filter must preserve both records."
+      ],
+      [
+        "Test the seams",
+        "A passing function test cannot tell you whether the API reads the right query parameter. Start the web server. Run `MAYFEST_BASE_URL=http://localhost:3000 node --test tests/http.mjs` from the repository root, adjusting the port to match your terminal.",
+        "Now use only the keyboard in the project demo. Find the Stage label, choose North Tent, activate Show sets and follow Paper Moons. Navigate Back and confirm your selection remains. Try /demo?stage=Unknown and recover using See all stages."
+      ],
+      [
+        "Bring evidence to review",
+        "Include the user story, your sketch or screenshots, the exact tests run, one failure you observed before the fix, and one limitation. Ask a teammate to try the task without hearing your explanation first."
+      ]
+    ]
+  },
+  {
+    "group": "mobile-workshop",
+    "id": "xcode",
+    "label": "01 \u00b7 Xcode and Simulator",
+    "title": "Build and debug your first iPhone screen",
+    "desc": "Start in VS Code, compile the Expo app with Xcode, and trace the difference between a native build failure and a rendering bug.",
+    "sections": [
+      [
+        "Prepare the simulator",
+        "Xcode builds the native iOS app. Simulator runs it on a virtual iPhone. Metro serves the JavaScript that defines your screens. You will use all three for different parts of the same edit.",
+        "On a Mac, open Xcode and complete its first-launch setup. In Settings, install an iOS simulator runtime under Components or Platforms, depending on your Xcode version. Under Locations, check which Command Line Tools installation is selected.",
+        "In Terminal run the commands below. The first should print an Xcode version; the second should list at least one available iPhone. If the active developer path points to CommandLineTools, use the per-terminal export shown here. It does not change your Mac\u2019s global setting."
+      ],
+      [
+        "Compile the training app",
+        "Open a terminal at the onboarding repository root. Install the locked dependencies and select an iPhone simulator when Expo prompts. The first native build can take several minutes.",
+        "When asked for a bundle identifier, use a unique identifier for your training app. Keep the Dillo production identifier out of this project.",
+        "Once the app opens, tap Lake Effect, check the stage and time, and navigate back. Change the schedule heading in mobile/app/index.tsx and save. Observe the result while Metro is running."
+      ],
+      [
+        "Find a failure in Xcode",
+        "From mobile, open the generated CocoaPods workspace using the command below. Choose the app scheme and the same iPhone simulator, then press Run. Keep Metro running.",
+        "Use the Issue navigator to locate a native compile error and the Report navigator to expand the failed build step. For a JavaScript rendering error, read the Metro output and component stack.",
+        "Practice on your own branch. Temporarily throw an Error inside the event detail component, navigate to a set, identify the file from the stack, then remove the error. Verify that opening the same set works again."
+      ],
+      [
+        "Review checkpoint",
+        "Submit the simulator model and runtime, a screenshot of the detail screen and the observed failure and fix. If you cannot install a runtime, record that limitation separately from web test results.",
+        "Expo setup reference: https://docs.expo.dev/workflow/ios-simulator/"
+      ]
+    ]
+  },
+  {
+    "group": "mobile-workshop",
+    "id": "css",
+    "label": "02 \u00b7 CSS and native styling",
+    "title": "Style a festival set card on web and mobile",
+    "desc": "Build the same information hierarchy twice. Make the artist easy to scan, keep time and stage readable, and leave enough room for long names.",
+    "sections": [
+      [
+        "Read the box model",
+        "In web/app/demo/page.tsx, give each list item the class set-card and wrap the artist link and stage/time in separate elements. Add the CSS below to web/app/style.css. Padding separates content from the border; gap separates the children.",
+        "In browser developer tools inspect the box model. Toggle padding off, then toggle gap off. Describe which two distances changed. Change the background theme and confirm that the labels remain readable."
+      ],
+      [
+        "Make the layout respond",
+        "The example stacks the text first and uses a row when the viewport has room. The class selector applies to every set card; the media query changes only its layout.",
+        "Test at 320 and 768 CSS pixels and at 200% zoom. Replace one artist name locally with a long string. Confirm it wraps without horizontal scrolling. Tab to the artist link and verify that its focus outline is visible."
+      ],
+      [
+        "Translate the design to React Native",
+        "In mobile/app/index.tsx, replace the wrapper around one set with the View below. StyleSheet uses JavaScript objects. A native View defaults to column layout. Text must be inside a Text component, and navigation should remain a Link or accessible Pressable.",
+        "Render the same data with NativeWind once the StyleSheet version works. Compare p-4 and gap-2 with the explicit values. Keep one styling approach for the final component.",
+        "In Simulator, try a smaller iPhone and a larger text size. Keep the artist and time visible without truncating critical information. Capture the web and iOS results side by side."
+      ]
+    ]
+  },
+  {
+    "group": "mobile-workshop",
+    "id": "festival-navigation",
+    "label": "03 \u00b7 Festival navigation",
+    "title": "Build the shell of a Dillo-style app",
+    "desc": "Create a schedule, a map and information screens that stay easy to reach while a visitor moves around the festival.",
+    "sections": [
+      [
+        "Trace the 2026 routes",
+        "Look at the team app\u2019s app/(tabs)/_layout.tsx. Its routes include Home, Schedule, Map, More and Information. The team hides the default tab bar and supplies its own navigation. In this exercise keep Expo Router\u2019s visible tab bar to get a working baseline.",
+        "Team source: https://github.com/mayfest/dilloday-app-2026/tree/main/app"
+      ],
+      [
+        "Create the tabs",
+        "Inside mobile/app create a folder named (tabs). Move index.tsx into it and update its schedule import from ../schedule.json to ../../schedule.json. Leave event/[id].tsx outside the group so details can open above the tabs.",
+        "Create map.tsx and information.tsx beside index.tsx. Each must default-export a component; start with a View containing one descriptive Text heading. Add the tab layout below inside (tabs)/_layout.tsx.",
+        "In the root Stack register (tabs) with headerShown set to false. Keep the root Stack header on the detail screen so visitors can go back. Route groups do not add a URL segment."
+      ],
+      [
+        "Verify the visitor journey",
+        "Launch to Schedule, open a set and go back. Visit Map, then Info, then return to Schedule. Open an unknown event ID and confirm the fallback is readable.",
+        "Ask a teammate to find a stage and return to the lineup without instructions. Record the first wrong tap and revise a label or navigation decision based on what you observe."
+      ]
+    ]
+  },
+  {
+    "group": "mobile-workshop",
+    "id": "festival-map",
+    "label": "04 \u00b7 Map and stage details",
+    "title": "Connect the lineup to a festival map",
+    "desc": "Give a visitor two ways to find a stage: a map marker and an accessible list.",
+    "sections": [
+      [
+        "Model the venue",
+        "The 2026 map uses react-native-maps markers, callouts and a custom drawer. Start smaller. Create two fictional stage records with id, name, latitude and longitude. Link each show to a stage ID.",
+        "Team source: https://github.com/mayfest/dilloday-app-2026/blob/main/app/(tabs)/map.tsx"
+      ],
+      [
+        "Render a navigable map",
+        "In mobile run the install command below. Rebuild the native app because you added a native library. Give MapView a nonzero height or flex within a sized parent. Render a Marker for each stage with a stable key, coordinate and title.",
+        "Keep selectedStageId in the screen. A marker press and a labeled stage-list button should update the same state. Below the map, show the selected stage name and the sets scheduled there. Venue browsing needs no location permission."
+      ],
+      [
+        "Prove the map works without tiles",
+        "Test that both markers select the correct lineup. Repeat using only the list. Try a stage with no scheduled sets and a show with a missing stage reference. Show a helpful empty or unavailable message.",
+        "Capture one simulator screenshot with the map visible. Also demonstrate the stage list while map tiles are unavailable. A unit test for your stage lookup should pass without mounting a native map."
+      ]
+    ]
+  },
+  {
+    "group": "mobile-workshop",
+    "id": "festival-updates",
+    "label": "05 \u00b7 Announcements and release",
+    "title": "Finish a festival-day app that handles a bad connection",
+    "desc": "Build an announcements screen, test what visitors see when a request fails, and prepare a simulator build for review.",
+    "sections": [
+      [
+        "Read the team implementation",
+        "Dillo\u2019s lib/announcement.ts reads announcements from Firestore. Its screen sorts by sent time, supports pull-to-refresh and distinguishes loading from error. Use fictional notices about stage changes; never point a training build at the festival database.",
+        "Team source: https://github.com/mayfest/dilloday-app-2026/blob/main/app/announcements.tsx"
+      ],
+      [
+        "Build the feature in two passes",
+        "First create a readAnnouncements function returning fixture notices with id, title, message and sent time. Pass the function into a loader so tests can supply an empty result or a rejected promise. Render the list in the Information tab.",
+        "Then connect the same interface to a Firestore emulator as in the backend exercise. Keep any existing list visible during refresh. Show an inline error and Retry when no data has loaded. Provide a distinct message when a successful request returns no notices."
+      ],
+      [
+        "Run the acceptance checks",
+        "Seed two notices in reverse order and check that the latest appears first. Simulate a rejected read, tap Retry and confirm the list recovers. Refresh an already loaded list during an outage and check that the existing notices remain visible.",
+        "Review your completed visitor journey on an iPhone simulator: find a set, locate its stage, read a schedule change and return to the lineup. Attach screenshots, automated test results and one known limitation to your PR."
+      ],
+      [
+        "Hand off a training build",
+        "Compare the development, ios-simulator, preview and production profiles in the Dillo repo. Choose a simulator build for a Mac-based reviewer and an internal device build for a physical-device reviewer. A simulator artifact cannot be installed on an iPhone.",
+        "Document the training bundle identifier, commit and steps to reproduce the build. No App Store submission or production project credentials are needed."
+      ]
+    ]
+  },
+  {
+    "group": "project-instructions",
+    "id": "step-1",
+    "label": "Ship your first schedule change",
+    "title": "Ship your first schedule change",
+    "desc": "Make a change and review it with a teammate.",
+    "sections": [
+      [
+        "Build it",
+        "Create a branch with `git switch -c your-name/stage-filter`. Run both apps before editing. Add a fourth fictional set to both schedule.json files. Read the root test, then deliberately duplicate an ID and run it again. Explain why two artists with the same ID could lead to the wrong detail screen. Restore the unique ID before committing."
+      ],
+      [
+        "Done when",
+        "the new set is reachable on both platforms, the data tests pass, and the PR explains why the route uses an ID rather than an artist name."
+      ]
+    ]
+  },
+  {
+    "group": "project-instructions",
+    "id": "step-2",
+    "label": "Build an interactive React Native screen",
+    "title": "Build an interactive React Native screen",
+    "desc": "Build a stage filter using props and state.",
+    "sections": [
+      [
+        "Build it",
+        "Open mobile/app/index.tsx. A component renders a view from data. Props carry data into a component, while state remembers a choice between renders. Extract a SetRow component that receives one show. Give the parent a selected stage using useState. Render an All button and one Pressable per distinct stage. Derive the visible rows from the selected stage during render. Use NativeWind for spacing and a selected label that remains understandable without color."
+      ],
+      [
+        "Try it",
+        "Select North Tent. Only Paper Moons should appear with the original fixtures. Select All to restore the list. Open a set and go back. Extract the filter into a pure function and test All, one stage and a stage with no matches."
+      ]
+    ]
+  },
+  {
+    "group": "project-instructions",
+    "id": "step-3",
+    "label": "Save a set across launches",
+    "title": "Save a set across launches",
+    "desc": "Keep favorites available after the app closes.",
+    "sections": [
+      [
+        "Build it",
+        "Open mobile/app/event/[id].tsx. Add Save and Remove actions. Store a JSON array of set IDs under a training-specific AsyncStorage key. Read it on mount, wait for that read before enabling changes, and recover from a missing or malformed value. If multiple screens need the list, move ownership into a context above the Stack. Compare the structure with contexts/ and hooks/ in the Dillo repo."
+      ],
+      [
+        "Try it",
+        "Save a set, close and reopen the app, then remove it. It should appear only once after repeated taps. A failed write should show a retry action. Use a Jest Expo test with mocked storage to cover a rejected write."
+      ]
+    ]
+  },
+  {
+    "group": "project-instructions",
+    "id": "step-4",
+    "label": "Load schedule changes with Firestore",
+    "title": "Load schedule changes with Firestore",
+    "desc": "Connect the mobile schedule to an emulator.",
+    "sections": [
+      [
+        "Build it",
+        "Keep the fixture as a fallback. In a training-only Firebase project use the Firestore and Auth emulators. From mobile install the Firebase JS SDK version used by Dillo (`npm install firebase@11`). Initialize it in a separate module. Connect to the emulators before performing reads and use a simulator-reachable host. Seed a shows collection with the fixture IDs as document IDs. Subscribe to it from a hook and return the unsubscribe function from useEffect. Render loading, empty, data and error states separately.",
+        "For an auth exercise, sign in as one emulator user and store favorites under users/{uid}/favorites. Write rules allowing only the matching uid to read or write that user's favorites. Sign in as a second emulator user and show that the first user's favorites are inaccessible."
+      ],
+      [
+        "Try it",
+        "Change a stage in the emulator. The screen should update without a reload. Stop the emulator and demonstrate the fallback. Never import the Dillo Firebase configuration or credentials."
+      ]
+    ]
+  },
+  {
+    "group": "project-instructions",
+    "id": "step-5",
+    "label": "Build the companion website",
+    "title": "Build the companion website",
+    "desc": "Build a web interface and a JSON endpoint for the same schedule.",
+    "sections": [
+      [
+        "Build it",
+        "Inspect the worked web example in web/app/demo/page.tsx and its GET form. Both the page and API call web/lib/schedule.cjs. Your assignment is to add an optional artist-name search alongside stage selection. Write an example for two combined filters and one for no matches, then implement the feature in both interfaces."
+      ],
+      [
+        "Try it",
+        "Open /event/lake directly, /event/missing for a 404 and /api/schedule?stage=North%20Tent for one stage. Tab through every link and filter without a mouse. Port a single style to Tailwind and compare it to the equivalent NativeWind class on mobile."
+      ],
+      [
+        "Database extension",
+        "Replace the JSON read behind the route with a Drizzle select on a local Postgres or disposable Supabase database. Model id as the primary key, generate a migration, seed the fictional artists and verify the endpoint still returns the same fields. Keep DATABASE_URL server-only. Compare this boundary with Firestore client rules. For a sign-in extension, study the original learning app's NextAuth provider and protect a saved-sets page using a development account."
+      ]
+    ]
+  },
+  {
+    "group": "project-instructions",
+    "id": "step-6",
+    "label": "Review and release",
+    "title": "Review and release",
+    "desc": "Prepare a change for review and internal testing.",
+    "sections": [
+      [
+        "Build it",
+        "Run typecheck in each app, the fixture tests at the root, and npm run build in web. Check the Dillo workflow linked in the README. Add a formatting check with Prettier and a lint check with ESLint to the training workflow in your PR. Demonstrate that a deliberately failing change is caught, then fix it. Have a teammate reproduce the README steps from a clean clone.",
+        "Read the Dillo EAS profiles. Identify the simulator build, the internal preview and the store release. Explain which one a reviewer should receive and why. Prepare an eas.json for a separate training project and a Vercel preview plan for the web app. No store submission or production deployment is part of this assignment."
+      ],
+      [
+        "Optional festival features",
+        "Compare app/(tabs)/map.tsx and lib/notifications.ts in the Dillo app. Add a map pin for one fictional stage or a device-local set reminder. Handle denied permission and demonstrate that the schedule still works."
+      ]
+    ]
+  }
+]

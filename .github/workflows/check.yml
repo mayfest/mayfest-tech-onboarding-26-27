@@ -13,3 +13,10 @@ jobs:
         working-directory: mobile
       - run: npm ci && npm run typecheck && npm run build
         working-directory: web
+      - name: Check routes against the production server
+        run: |
+          web/node_modules/.bin/next start web --hostname 127.0.0.1 --port 3000 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:3000/demo > /dev/null
+          node --test tests/http.mjs
