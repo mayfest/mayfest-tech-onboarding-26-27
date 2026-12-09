@@ -109,11 +109,11 @@ async function gradeApp(origin, read = readApi) {
     [
       "Both filters match the same set",
       2,
-      { artist: "APER MO", stage: "North Tent" },
+      { artist: "AKE EFF", stage: "Lake Stage" },
       all.filter(
         (s) =>
-          s.stage === "North Tent" &&
-          s.artist.toLowerCase().includes("aper mo"),
+          s.stage === "Lake Stage" &&
+          s.artist.toLowerCase().includes("ake eff"),
       ),
     ],
     [
