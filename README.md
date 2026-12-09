@@ -1,0 +1,30 @@
+# Mayfest Tech onboarding
+
+Build a pocket festival guide and its companion website. A visitor should be able to find a set on either platform and save it on their phone. The three artists in this repo are fictional. No Mayfest account, API key or production database is needed to start.
+
+## First run
+
+Use Node 20 and npm. Open this repository in VS Code. The two apps have separate lockfiles because their framework tooling differs.
+
+| From this folder | Run | First check |
+| --- | --- | --- |
+| `mobile/` | `npm ci`, then `npm start` | Open a development client or simulator compatible with Expo SDK 52. Tap Lake Effect and use Back. If you need a native build, run `npm run ios` with Xcode or `npm run android` with Android Studio and an emulator. |
+| `web/` | `npm ci`, then `npm run dev` | Visit http://localhost:3000 and follow the same artist. Open /api/schedule to inspect the JSON. |
+| Repository root | `node --test tests/*.cjs` | Check that every set has a valid time, a unique ID and identical records on both platforms. |
+
+Use the historical mobile versions for this course. A current Expo Go installation may require a newer SDK. Keep any framework upgrade in its own pull request.
+
+## Your assignment
+
+Start with [the guided labs](lessons/field-guide.md). The starter implements a schedule, detail routes and a read-only web endpoint. Filtering, saved sets and the backend are student assignments. Deliver one reviewed pull request per milestone. Include what you changed, how you tested it and one screenshot from each affected platform.
+
+## Where the stack comes from
+
+| Team source | What to look at | Where you practice |
+| --- | --- | --- |
+| [Dillo Day 2026](https://github.com/mayfest/dilloday-app-2026) | package.json pins React Native 0.76.9 and React 18.3.1 and selects Expo Router. The app directory contains tabs, map and detail screens. Babel and Metro configure NativeWind. | Mobile schedule and detail screens, labs 1–3 |
+| [Dillo backend initialization](https://github.com/mayfest/dilloday-app-2026/blob/main/lib/app.ts) | Firebase Auth, Firestore and AsyncStorage for native auth persistence | Lab 4, with emulator data only |
+| [Dillo CI](https://github.com/mayfest/dilloday-app-2026/blob/main/.github/workflows/lint.yml) and [EAS profiles](https://github.com/mayfest/dilloday-app-2026/blob/main/eas.json) | Node 20, npm ci, Prettier and ESLint on PRs. Development, simulator, internal preview and store builds have different audiences. The manifest also configures Jest Expo. | Lab 6 and release walkthrough |
+| [Mayfest learning app](https://github.com/mayfest/mayfest-learning-app) | Next.js App Router, TypeScript, Tailwind, Drizzle/Postgres, Supabase and NextAuth with Spotify | Web starter and lab 5 |
+
+NativeWind is configured in the mobile starter. The web starter uses ordinary CSS so that the Tailwind migration is a discrete exercise. Firebase, maps, notifications and production deployment are follow-on exercises. Nothing here links to the festival’s live services.

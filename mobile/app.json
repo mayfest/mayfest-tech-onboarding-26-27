@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Mayfest Field Guide",
+    "slug": "mayfest-training",
+    "scheme": "mayfesttraining",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

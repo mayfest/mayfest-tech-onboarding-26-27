@@ -1,0 +1,20 @@
+[
+  {
+    "id": "lake",
+    "artist": "Lake Effect",
+    "stage": "Lake Stage",
+    "time": "14:00"
+  },
+  {
+    "id": "paper",
+    "artist": "Paper Moons",
+    "stage": "North Tent",
+    "time": "14:30"
+  },
+  {
+    "id": "static",
+    "artist": "Static Bloom",
+    "stage": "Lake Stage",
+    "time": "15:15"
+  }
+]
