@@ -1,0 +1,7 @@
+[
+  {
+    "shows": [{"id":"a","stage":"Lake"},{"id":"b","stage":"Tent"}],
+    "query":"Lake",
+    "expectedIds":["a"]
+  }
+]

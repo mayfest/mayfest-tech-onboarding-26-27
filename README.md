@@ -36,3 +36,7 @@ Open /instructions/getting-started/design-and-testing for the worked example. Th
 ## Mobile app workshop
 
 Start at /instructions/mobile-workshop/xcode for the iPhone simulator lab. Continue to /instructions/mobile-workshop/css for the interactive box model. The final three lessons walk through tab navigation, a venue map and announcements using the Dillo Day 2026 code as a reference. The starter remains small so students implement those features themselves.
+
+## Grade student work
+
+Open /autograder to grade two independent milestones. The server calls a student-owned Vercel preview for the ten-point schedule and search rubric. For the six-point test-design exercise, it executes submitted input/expected-output examples against the reference stage filter and six deliberately faulty implementations. The optional local report is diagnostic only. Reviewers should rerun the submitted examples or the exact deployment URL before recording a grade. No grades or student identities are stored.

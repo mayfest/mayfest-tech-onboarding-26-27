@@ -449,6 +449,10 @@
       [
         "Database extension",
         "Replace the JSON read behind the route with a Drizzle select on a local Postgres or disposable Supabase database. Model id as the primary key, generate a migration, seed the fictional artists and verify the endpoint still returns the same fields. Keep DATABASE_URL server-only. Compare this boundary with Firestore client rules. For a sign-in extension, study the original learning app's NextAuth provider and protect a saved-sets page using a development account."
+      ],
+      [
+        "Graded contract",
+        "Keep the original three fixture IDs, artists and stages. Implement the artist query parameter as case-insensitive substring search with outer whitespace trimmed. Combine artist and stage using AND, preserve fixture order, and return an empty JSON array for no matches. Submit your preview URL in the Autograder."
       ]
     ]
   },
