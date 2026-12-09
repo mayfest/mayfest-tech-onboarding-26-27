@@ -9,9 +9,11 @@ const url = (p: (typeof pages)[number]) =>
 const group = (s: string) =>
   s === "getting-started"
     ? "Getting Started"
-    : s === "mobile-workshop"
-      ? "Mobile app workshop"
-      : "Project Instructions";
+    : s === "design-tools"
+      ? "Design and developer tools"
+      : s === "mobile-workshop"
+        ? "Mobile app workshop"
+        : "Project Instructions";
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 function Inline({ s }: { s: string }) {
   return (
@@ -64,24 +66,27 @@ export default function Page({
       </header>
       <div className="shell">
         <aside>
-          {["getting-started", "mobile-workshop", "project-instructions"].map(
-            (g) => (
-              <details key={g} open>
-                <summary>{group(g)}</summary>
-                {pages
-                  .filter((x) => x.group === g)
-                  .map((x) => (
-                    <Link
-                      aria-current={x.id === p.id ? "page" : undefined}
-                      key={x.id}
-                      href={url(x)}
-                    >
-                      {x.label}
-                    </Link>
-                  ))}
-              </details>
-            ),
-          )}
+          {[
+            "getting-started",
+            "design-tools",
+            "mobile-workshop",
+            "project-instructions",
+          ].map((g) => (
+            <details key={g} open>
+              <summary>{group(g)}</summary>
+              {pages
+                .filter((x) => x.group === g)
+                .map((x) => (
+                  <Link
+                    aria-current={x.id === p.id ? "page" : undefined}
+                    key={x.id}
+                    href={url(x)}
+                  >
+                    {x.label}
+                  </Link>
+                ))}
+            </details>
+          ))}
         </aside>
         <main id="lesson" tabIndex={-1}>
           <div className="crumb">
@@ -104,6 +109,18 @@ export default function Page({
                   ))}
                 </ol>
               )}
+              {p.id === "coding-assistants" &&
+                h === "Set up your student copy" && (
+                  <p>
+                    <a download="AGENTS.md" href="/workshop/AGENTS.md">
+                      Download AGENTS.md
+                    </a>{" "}
+                    ·{" "}
+                    <a download="CLAUDE.md" href="/workshop/CLAUDE.md">
+                      Download CLAUDE.md
+                    </a>
+                  </p>
+                )}
               {examples[p.id]?.[h] && (
                 <pre className="example">
                   <code>{examples[p.id][h]}</code>

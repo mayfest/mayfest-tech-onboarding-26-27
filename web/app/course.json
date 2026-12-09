@@ -139,6 +139,95 @@
     ]
   },
   {
+    "group": "design-tools",
+    "id": "figma",
+    "label": "Figma handoff",
+    "title": "Design a schedule row in Figma",
+    "desc": "Hand a teammate enough information to implement one festival screen without guessing what happens when names wrap or a filter returns nothing.",
+    "sections": [
+      [
+        "Start with one visitor task",
+        "A visitor at North Tent wants to find the next set and open its details. In a training Figma file, create a phone frame 390 px wide and a second one 320 px wide. Use the fictional Paper Moons set from the starter."
+      ],
+      [
+        "Make the design respond to its content",
+        "Create a vertical Auto Layout frame for the artist, stage and time. Start with 16 px padding and an 8 px gap. Set the text width to Fill container and height to Hug contents. Turn the row into a component. Make a second instance with a long artist name.",
+        "Create a stage selector component with selected and unselected variants. Pair the selected color with a visible label or check so color is not the only cue. Make frames for All stages, North Tent and an empty schedule with a reset action."
+      ],
+      [
+        "Prototype the journey",
+        "Connect North Tent to the filtered frame, Paper Moons to a detail frame, and Back to the filtered frame. Connect the empty-state reset to All stages. In presentation mode ask another student to find the artist without coaching. Write down the first hesitation and revise one interaction."
+      ],
+      [
+        "Hand off and verify",
+        "Copy a link to the specific frame with access for your reviewer. Include the component names, spacing, text wrapping and behavior for Back. If you cannot share the file, export the frames as PNGs and attach them to the private PR.",
+        "Build the row from your frame in the starter. Compare a simulator screenshot at the same logical width. Check long text, larger system text and whether a screen reader announces the artist as a link. Submit the frame, implementation screenshot and one discrepancy you fixed."
+      ]
+    ]
+  },
+  {
+    "group": "design-tools",
+    "id": "coding-assistants",
+    "label": "Claude Code and Codex",
+    "title": "Use a coding assistant on one reviewed change",
+    "desc": "Use either Claude Code or Codex to implement a stage filter from your Figma handoff. The assistant is a development tool; the festival app itself needs no AI API key.",
+    "sections": [
+      [
+        "Set up your student copy",
+        "Open your private starter copy in Codex, or start Claude Code from its repository root. Create a feature branch and inspect git status before asking for edits. Download the project instruction files below into the root of that copy. AGENTS.md describes the directories and verification commands; CLAUDE.md imports the same file so the two tools share guidance.",
+        "Ask the assistant to identify the actual mobile schedule file, the web reference implementation and the test command. Inspect its paths yourself. If it describes the instructions website instead, reopen the student repository."
+      ],
+      [
+        "Give the assistant a design and an acceptance test",
+        "Attach an exported training frame or share a frame link the assistant is allowed to read. A link alone does not guarantee access. If your team has enabled Figma MCP in the client, select the specific frame and ask for its component names, spacing and wrap behavior before requesting code. Otherwise send an image and annotations.",
+        "First prompt: \u201cInspect the existing schedule. Propose a small mobile stage filter matching this frame. Selecting North Tent must show only Paper Moons. All must restore the original order. Name the files you would change and one failure case. Do not edit yet.\u201d"
+      ],
+      [
+        "Implement one slice",
+        "Review the proposed files. Ask for one failing behavior test, run it yourself and read the actual failure. Then ask for the smallest implementation that passes. Keep fetching, navigation and styling outside the pure filter rule.",
+        "If the assistant changes packages, snapshots or unrelated files, inspect why. Reject unnecessary changes. Never supply a production Firebase config, signing credentials, API keys or a private design file without permission."
+      ],
+      [
+        "Review before merging",
+        "Read git diff and explain each changed branch to a teammate. Run the root tests and mobile typecheck. Reproduce the normal, empty and reset states in Simulator. Compare the result to the Figma frame. A tool saying it ran a check is not evidence that the check passed on your device.",
+        "Attach the prompt, a short diff summary, test output and screenshots to the PR. Describe one suggestion you changed or rejected and why. If you do not have an assistant account, complete the same workflow with a teammate."
+      ],
+      [
+        "Tool references",
+        "Codex project guidance: https://developers.openai.com/codex/guides/agents-md/",
+        "Claude Code project memory: https://code.claude.com/docs/en/memory",
+        "Figma design context: https://developers.figma.com/docs/figma-mcp-server/"
+      ]
+    ]
+  },
+  {
+    "group": "design-tools",
+    "id": "dillo-scope",
+    "label": "Dillo 2026 coverage",
+    "title": "What carries over to Dillo Day 2026?",
+    "desc": "Use this checklist to distinguish a working student festival guide from a release-ready replacement for the real app.",
+    "sections": [
+      [
+        "Core student build",
+        "The workshop covers a typed schedule, Expo Router navigation, set details, saved sets, a map with stage selection, Firestore-backed announcements, failure and retry states, and a companion Next.js website. Students still have to implement and demonstrate the assignments."
+      ],
+      [
+        "Production gaps",
+        "Read lib/auth.ts and lib/notifications.ts in the team repo before owning sign-in or notifications. The course uses training authentication and emulator data. It does not walk through the complete team sign-in flow, push enrollment and delivery on a physical device, or production security-rule and data migration review.",
+        "The course compares EAS profiles. It does not perform store signing, TestFlight distribution, App Store review, release monitoring or rollback. Those need a maintainer-led rehearsal with a training build before anyone receives production access."
+      ],
+      [
+        "Additional festival features",
+        "The 2026 app also includes food-truck and product detail routes, sponsors and promo claims, a racing game and leaderboard, and other integrations. Those are optional follow-on projects. Pick one and trace its route, data source, loading state and failure path before estimating it."
+      ],
+      [
+        "Read the actual source",
+        "The Expo route tree and data modules are available in the Dillo Day 2026 repository: https://github.com/mayfest/dilloday-app-2026",
+        "Figma handoff and AI-assisted review are additions to this course. The source snapshot alone does not establish how the 2026 team used either tool."
+      ]
+    ]
+  },
+  {
     "group": "mobile-workshop",
     "id": "xcode",
     "label": "01 \u00b7 Xcode and Simulator",
